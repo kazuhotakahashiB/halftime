@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPO法人ハーフタイム | 子どもの気持ちに寄り添う</title>
+    <style>
+        /* --- 基本設定 --- */
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+            
+            /* 背景画像の設定 */
+            background-image: url('haikeishoku.png');
+            background-repeat: repeat;
+            background-color: #fdf5e6; /* 画像がないときは薄い黄色にする */
+            
+            /* ヘッダー固定分の余白 */
+            padding-top: 80px; 
+        }
+        
+        a {
+            text-decoration: none;
+            color: #333;
+            transition: 0.3s;
+        }
+        a:hover {
+            opacity: 0.7;
+        }
+        
+        /* --- ヘッダー --- */
+        header {
+            background-color: #fff;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            
+            /* 固定設定 */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            
+            /* 【重要】ヘッダーを一番手前に表示する設定 */
+            z-index: 9999; 
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li a {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* --- メインビジュアル --- */
+        .hero {
+            background-color: #ddd; /* 画像読み込みエラー時はグレー */
+            height: 500px;
+            
+            /* 画像設定 */
+            background-image: url('toppage.png');
+            background-size: cover;
+            background-position: center;
+            
+            /* 【重要】背景より手前に表示 */
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- コンテンツ共通 --- */
+        section {
+            padding: 60px 40px; /* 余白を少し広げました */
+            max-width: 1000px;
+            margin: 40px auto; /* 上下の間隔を広げました */
+            
+            /* 【重要】背景を「透けない白」に変更して文字を見やすく */
+            background-color: #ffffff; 
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* 浮き上がって見える影 */
+            
+            /* 【重要】背景画像より手前に表示する設定 */
+            position: relative;
+            z-index: 10;
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #e67e22;
+            border-bottom: 2px solid #e67e22;
+            display: inline-block;
+            padding-bottom: 5px;
+            width: 100%;
+        }
+        .section-center {
+            text-align: center;
+        }
+        .btn {
+            background-color: #e67e22;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* --- News (写真付き) --- */
+        .news-item {
+            border: 1px solid #ddd;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-color: #333; /* 画像がないときの背景色 */
+            
+            /* 背景画像設定 */
+            background-image: url('news-bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            min-height: 400px; /* 縦長 */
+            
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 写真の上に暗いフィルターをかける（文字を見やすくする） */
+        .news-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); 
+            z-index: 1;
+        }
+        
+        .news-item-content {
+            position: relative;
+            z-index: 2; /* フィルターより手前に文字を表示 */
+        }
+
+        .news-date {
+            color: #f0f0f0;
+            font-size: 0.9em;
+        }
+        .news-item h3 {
+            font-size: 24px;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            
+            /* 【重要】一番手前に表示 */
+            position: relative;
+            z-index: 20;
+        }
+        footer a {
+            color: #fff;
+        }
+        
+        /* スマホ対応 */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px; 
+            }
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                margin-top: 15px;
+                gap: 10px;
+            }
+            .logo img {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="dantaimei.png" alt="NPO法人ハーフタイム" onerror="this.style.display='none'; this.parentNode.innerText='NPO法人ハーフタイム'">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">ホーム</a></li>
+                <li><a href="#">私たちについて</a></li>
+                <li><a href="#">活動内容</a></li>
+                <li><a href="#">活動実績</a></li>
+                <li><a href="#">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero"></div>
+
+    <section id="about">
+        <div class="section-center">
+            <h2>About Us</h2>
+            <div class="about-text">
+                <h3>私たちについて</h3>
+                <p>
+                    地域の施設を借りて学生・社会人が子ども達とお話したり、<br>
+                    ボードゲームをしたり、勉強したり...<br>
+                    子ども一人ひとりのやりたいことに合わせて<br>
+                    まったりした活動を行っています。<br>
+                    個別対応やレクリエーションなどの活動も行っています。
+                </p>
+                <br>
+                <a href="#" class="btn">活動内容の詳細はこちら</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <div class="section-center">
+            <h2>NEWS & TOPICS</h2>
+            <div class="news-item">
+                <div class="news-item-content">
+                    <p class="news-date">2024.xx.xx</p>
+                    <h3>2024年度の活動写真をアップしました</h3>
+                    <p>普段の活動の様子や、レクリエーションで楽しく過ごす子どもたちの様子を紹介しております。</p>
+                </div>
+            </div>
+            <a href="#" class="btn">活動風景を見る</a>
+        </div>
+    </section>
+
+    <section id="interview">
+        <div class="section-center">
+            <h2>インタビュー記事</h2>
+            <p>ハーフタイムに関わる人々にインタビューを実施し、その思いや経験を記事にしてお届けしています。</p>
+            <br>
+            <a href="#" class="btn">インタビュー記事一覧</a>
+        </div>
+    </section>
+
+    <section style="background-color: #fef0e3;">
+        <h2>活動を支援する</h2>
+        <p class="section-center">ハーフタイムでは活動運営のための寄付金を募集しています。</p>
+        <br>
+        <div class="section-center">
+            <a href="#" class="btn">寄付をする</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>NPO法人ハーフタイム</p>
+        <p><a href="#">Facebook</a> | <a href="#">お問い合わせ</a></p>
+        <p>&copy; 2024 NPO Halftime. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
